@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aline - 77161 | Counter App</title>
+
+    <!-- Font Awesome icon library -->
+    <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <style>
+        /* Basic reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Center all content vertically and horizontally */
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #f6c7a5, #f4b6c2, #c9b6e4, #8fb3ff); /* soft pastel gradient similar to the reference image */
+        }
+
+        /* Main container */
+        section {
+            width: min(90%, 500px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+            text-align: center;
+        }
+
+        /* Page heading */
+        h1 {
+            font-size: 2rem;
+            color: #222;
+            margin-bottom: 20px;
+        }
+
+        /* Counter display */
+        .counter-display {
+            margin: 20px 0 30px;
+            font-size: 4rem;
+            font-weight: bold;
+            color: #222;
+        }
+
+        /* Buttons container */
+        .button-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Shared button styles */
+        .btn {
+            border: none;
+            cursor: pointer;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* Individual button colors */
+        #decreaseBtn {
+            background: #d62828;
+        }
+
+        #resetBtn {
+            background: #555;
+        }
+
+        #increaseBtn {
+            background: #2a9d8f;
+        }
+    </style>
+</head>
+<body>
+<!-- Main section -->
+<section>
+    <h1>Counter</h1>
+
+    <!-- Counter value displayed inside a span -->
+    <div class="counter-display">
+        <span id="countValue">0</span>
+    </div>
+
+    <!-- Container that holds the three buttons -->
+    <div class="button-container" id="buttonContainer">
+        <button class="btn" id="decreaseBtn">
+            <i class="fa-solid fa-minus"></i>
+            Decrease
+        </button>
+
+        <button class="btn" id="resetBtn">
+            <i class="fa-solid fa-rotate-left"></i>
+            Reset
+        </button>
+
+        <button class="btn" id="increaseBtn">
+            <i class="fa-solid fa-plus"></i>
+            Increase
+        </button>
+    </div>
+</section>
+
+<script>
+    // Store the current counter value
+    let count = 0;
+
+    // Select the HTML elements we need to manipulate
+    const countValue = document.getElementById('countValue');
+    const buttonContainer = document.getElementById('buttonContainer');
+
+    // Add a click event listener to the div that contains all buttons
+    buttonContainer.addEventListener('click', (e) => {
+        // Identify the clicked button
+        const clickedButton = e.target.closest('.btn');
+
+        // Only respond when a button with the class "btn" is clicked
+        if (clickedButton && clickedButton.classList.contains('btn')) {
+            // Check which button was clicked by using the target ID
+            if (clickedButton.id === 'decreaseBtn') {
+                count--;
+            } else if (clickedButton.id === 'resetBtn') {
+                count = 0;
+            } else {
+                count++;
+            }
+
+            // Update the counter value on the screen
+            countValue.innerText = count;
+
+            // Apply the correct color based on the current counter value
+            if (count > 0) {
+                countValue.style.color = 'green';
+            } else if (count < 0) {
+                countValue.style.color = 'red';
+            } else {
+                countValue.style.color = '#222';
+            }
+        }
+    });
+</script>
+</body>
+</html>
